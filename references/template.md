@@ -251,7 +251,7 @@ export const GRAPH_SCHEMA = {
 // contradicting it: the policy governs the CHATBOT, which still withholds
 // answers and escalates hints (withhold-first). Practice cards may carry full
 // worked solutions because they are (a) collapsed by default — leave defaultOpen
-// false, (b) provenance-marked — the card badges OFFICIAL SOLUTION vs
+// false, (b) provenance-marked — the card badges WORKED SOLUTION vs
 // AI-WORKED SOLUTION, and (c) sourced — official solutions come verbatim
 // from the materials; derived ones must pass the two-source cross-reference
 // bar first.
@@ -264,7 +264,7 @@ export const GRAPH_SCHEMA = {
 //                                // -core / -stretch). Any other value renders
 //                                // an unstyled badge.
 //   provenance="official"        // "official" (Phase 1 solution_provenance
-//                                // "from-source") renders the OFFICIAL
+//                                // "from-source") renders the WORKED
 //                                // SOLUTION badge; any other value (use
 //                                // "ai-worked" for orchestrator-derived)
 //                                // renders AI-WORKED SOLUTION

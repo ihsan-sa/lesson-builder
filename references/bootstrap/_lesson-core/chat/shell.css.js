@@ -190,6 +190,12 @@ export const SHELL_STYLES = `
    that document is the tutor panel and nothing else. */
 html, body { margin: 0; padding: 0; background: var(--canvas); }
 
+/* Every link: the colour of the text it sits in, with a thin grey underline.
+   With no rule here a link in a lesson was the browser's own blue. A link that
+   is a row in the rail (.rail-ref) sets its own colour and no underline. */
+a { color: inherit; text-decoration-color: var(--ink-4); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+
 /* ───────────────────────────────────────────────────────────────
    Shell: fixed-height flex column filling the viewport
    ─────────────────────────────────────────────────────────────── */
@@ -813,8 +819,6 @@ ol.info-list li::marker { color: var(--accent); font-family: var(--font-mono); f
 }
 .pp-ai-sources-list { margin: 0; padding-left: 18px; font-size: 0.78em; color: var(--ink-3); }
 .pp-ai-sources-list li { margin-bottom: 3px; line-height: 1.5; }
-.pp-ai-sources-list a { color: var(--ink-3); text-decoration: underline; text-decoration-color: var(--border); }
-.pp-ai-sources-list a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* ───────────────────────────────────────────────────────────────
    Tutor panel
@@ -1358,8 +1362,6 @@ body.ctx-ctrl-held .chat-msg-rendered [data-chat-block]:hover { outline: 1px das
 .chat-sources summary:hover { color: var(--accent); }
 .chat-sources ul { padding: 6px 10px 8px 24px; margin: 0; list-style: disc; }
 .chat-sources li { color: var(--ink-3); margin: 2px 0; line-height: 1.5; }
-.chat-sources a { color: var(--accent); text-decoration: none; }
-.chat-sources a:hover { text-decoration: underline; }
 
 .suggestion-bar { display: flex; align-items: center; gap: 8px; margin-top: 8px; padding: 8px 11px; background: var(--canvas); border: 1px solid var(--border); border-radius: 10px; flex-wrap: wrap; }
 .suggestion-label { font-size: 12px; color: var(--ink-3); flex: 1; min-width: 120px; }
