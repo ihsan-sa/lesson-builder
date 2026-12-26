@@ -22,6 +22,7 @@ Goals waiting for an open slot. When a proposed goal closes, the run that closed
 
 What has landed, from the git history, one line per pull request in this repo, newest first.
 
+- #75 Links in a lesson are the text's colour, with a thin grey underline
 - #71 Add an aggregate check job over the fixture matrix
 - #70 The tutor draws matplotlib graphs in the chat
 - #69 Tutor chat keeps list numbers across equation blocks

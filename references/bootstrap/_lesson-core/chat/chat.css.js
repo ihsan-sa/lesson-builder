@@ -5,13 +5,13 @@
 // This is the lessons' original stylesheet, plus only those newer rules whose
 // selectors it has no rule for: a block is refused if ANY class in its selector
 // is already styled above, so nothing appended can override the original look.
-// Three deliberate deviations, each explained where it sits: .eq-block
-// { position: relative } at the forward-ported seam, which anchors the Explain
-// rail and paints nothing; .eq-label's top and background, which move the
-// equation caption inside the panel because the classic panel is a scroll
-// container and would clip it; and .thread-panel:focus-within, a state rule on
-// a class styled above that paints only while a thread's input has focus.
-// Everything else appended is verbatim.
+// Four deliberate deviations, each explained where it sits: the two rules for
+// links under the theme blocks; .eq-block { position: relative } at the
+// forward-ported seam, which anchors the Explain rail and paints nothing;
+// .eq-label's top and background, which move the equation caption inside the
+// panel because the classic panel is a scroll container and would clip it; and
+// .thread-panel:focus-within, a state rule on a class styled above that paints
+// only while a thread's input has focus. Everything else appended is verbatim.
 //
 // 39 of the 41 lessons predate LessonShell and have none of its markup, so a
 // sheet written around the shell restyles them into a layout they were never
@@ -119,6 +119,12 @@ export const STYLES = `
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --t-micro: 150ms;
 }
+
+/* Every link: the colour of the text it sits in, with a thin grey underline.
+   With no rule here a link in a lesson was the browser's own blue. A link that
+   is a button (.chat-download-chip) sets its own colour and no underline. */
+a { color: inherit; text-decoration-color: var(--text-dim); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
 
 .header { padding: 20px 24px 12px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); background: var(--bg-panel); }
 .header > div { flex: 1; min-width: 0; }
@@ -351,8 +357,6 @@ body.ctx-ctrl-held .chat-msg-rendered [data-chat-block]:hover { outline: 1px das
 .pp-ai-sources-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--text-dim); letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 6px; }
 .pp-ai-sources-list { margin: 0; padding-left: 18px; font-size: 12px; color: var(--text-muted); }
 .pp-ai-sources-list li { margin-bottom: 3px; line-height: 1.45; }
-.pp-ai-sources-list a { color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border); }
-.pp-ai-sources-list a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
 /* --- Inline demo blocks --- */
 .chat-demo-block { margin: 8px 0; padding: 10px; background: var(--bg-eq); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
@@ -376,8 +380,6 @@ body.ctx-ctrl-held .chat-msg-rendered [data-chat-block]:hover { outline: 1px das
 .chat-sources summary:hover { color: var(--accent); }
 .chat-sources ul { padding: 6px 10px 8px 24px; margin: 0; list-style: disc; }
 .chat-sources li { color: var(--text-muted); margin: 2px 0; line-height: 1.5; }
-.chat-sources a { color: var(--accent); text-decoration: none; }
-.chat-sources a:hover { text-decoration: underline; }
 
 /* --- Suggestion bar --- */
 .suggestion-bar { display: flex; align-items: center; gap: 8px; margin-top: 6px; padding: 6px 10px; background: var(--bg-eq); border: 1px solid var(--border); border-radius: 6px; flex-wrap: wrap; }

@@ -79,7 +79,7 @@ export function PracticeProblem({
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const isOfficial = provenance === "official";
-  const badgeLabel = isOfficial ? "OFFICIAL SOLUTION" : "AI-WORKED SOLUTION";
+  const badgeLabel = isOfficial ? "WORKED SOLUTION" : "AI-WORKED SOLUTION";
   const badgeClass = `pp-badge ${isOfficial ? "pp-badge-official" : "pp-badge-ai"}`;
   return (
     // chat.css.js styles `.practice-problem.pp-has-official` with the gold
